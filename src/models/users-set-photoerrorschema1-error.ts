@@ -11,7 +11,8 @@ export type UsersSetPhotoerrorschema1Error = {
   /** possibly DEV/QA only */
   dims?: string;
   error: UsersSetPhotoErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** possibly DEV/QA only */
   timeIdent?: number;
   /** Properties the service sent or accepts beyond those declared. */
@@ -25,7 +26,7 @@ export const usersSetPhotoerrorschema1ErrorSchema: Schema<UsersSetPhotoerrorsche
       debugStep: s.optional(s.string()),
       dims: s.optional(s.string()),
       error: usersSetPhotoErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
       timeIdent: s.optional(s.int()),
       _keysMap: {
         debugStep: "debug_step",

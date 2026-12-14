@@ -10,7 +10,8 @@ export type RemindersDeleteerrorschema1Error = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: RemindersDeleteErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -20,7 +21,7 @@ export const remindersDeleteerrorschema1ErrorSchema: Schema<RemindersDeleteerror
     {
       callstack: s.optional(s.string()),
       error: remindersDeleteErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

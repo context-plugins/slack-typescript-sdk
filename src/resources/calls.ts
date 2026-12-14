@@ -343,7 +343,7 @@ export namespace Calls {
     createdBy?: string;
     /**
      * The list of users to register as participants in the Call. [Read more on how to specify users
-     * here](/apis/calls#users).
+     * here](https://api.slack.com/apis/calls#users).
      */
     users?: string;
   };
@@ -353,7 +353,8 @@ export namespace Calls {
     token: string;
     contentType: ContentType;
     /**
-     * `id` returned when registering the call using the [`calls.add`](/methods/calls.add) method.
+     * `id` returned when registering the call using the
+     * [`calls.add`](https://api.slack.com/methods/calls.add) method.
      */
     id: string;
     /** Call duration in seconds */
@@ -361,7 +362,10 @@ export namespace Calls {
   };
 
   export type CallsInfoRequest = {
-    /** `id` of the Call returned by the [`calls.add`](/methods/calls.add) method. */
+    /**
+     * `id` of the Call returned by the [`calls.add`](https://api.slack.com/methods/calls.add)
+     * method.
+     */
     id: string;
     /** Authentication token. Requires scope: `calls:read` */
     token: string;
@@ -372,11 +376,11 @@ export namespace Calls {
     /** Authentication token. Requires scope: `calls:write` */
     token: string;
     contentType: ContentType;
-    /** `id` returned by the [`calls.add`](/methods/calls.add) method. */
+    /** `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. */
     id: string;
     /**
      * The list of users to add as participants in the Call. [Read more on how to specify users
-     * here](/apis/calls#users).
+     * here](https://api.slack.com/apis/calls#users).
      */
     users: string;
   };
@@ -385,11 +389,11 @@ export namespace Calls {
     /** Authentication token. Requires scope: `calls:write` */
     token: string;
     contentType: ContentType;
-    /** `id` returned by the [`calls.add`](/methods/calls.add) method. */
+    /** `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. */
     id: string;
     /**
      * The list of users to remove as participants in the Call. [Read more on how to specify users
-     * here](/apis/calls#users).
+     * here](https://api.slack.com/apis/calls#users).
      */
     users: string;
   };
@@ -398,7 +402,7 @@ export namespace Calls {
     /** Authentication token. Requires scope: `calls:write` */
     token: string;
     contentType: ContentType;
-    /** `id` returned by the [`calls.add`](/methods/calls.add) method. */
+    /** `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. */
     id: string;
     /** The name of the Call. */
     title?: string;

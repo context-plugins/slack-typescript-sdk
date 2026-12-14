@@ -4,20 +4,21 @@ import { pagingobjectSchema, type Pagingobject } from "./pagingobject.js";
 
 /** Schema for successful response from reactions.list method */
 export type ReactionsListschema = {
-  items: Record<string, unknown>[];
-  ok: boolean;
+  items: unknown[];
+  /** @default "True" */
+  ok?: "True";
   paging?: Pagingobject;
-  responseMetadata?: Record<string, unknown>;
+  responseMetadata?: unknown;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 export const reactionsListschemaSchema: Schema<ReactionsListschema> = s.object<ReactionsListschema>(
   {
-    items: s.array(s.record(s.string(), s.unknown())),
-    ok: s.boolean(),
+    items: s.array(s.unknown()),
+    ok: s.defaulted(s.literal("True"), "True"),
     paging: s.optional(s.lazy(() => pagingobjectSchema)),
-    responseMetadata: s.optional(s.record(s.string(), s.unknown())),
+    responseMetadata: s.optional(s.unknown()),
     _keysMap: {
       responseMetadata: "response_metadata",
     },

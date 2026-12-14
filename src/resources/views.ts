@@ -198,7 +198,10 @@ export namespace Views {
   export type ViewsOpenRequest = {
     /** Exchange a trigger to post to the user. */
     triggerId: string;
-    /** A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. */
+    /**
+     * A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded
+     * string.
+     */
     view: string;
     /** Authentication token. Requires scope: `none` */
     token: string;
@@ -208,7 +211,10 @@ export namespace Views {
   export type ViewsPublishRequest = {
     /** `id` of the user you want publish a view to. */
     userId: string;
-    /** A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. */
+    /**
+     * A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded
+     * string.
+     */
     view: string;
     /** A string that represents view state to protect against possible race conditions. */
     hash?: string;
@@ -220,7 +226,10 @@ export namespace Views {
   export type ViewsPushRequest = {
     /** Exchange a trigger to post to the user. */
     triggerId: string;
-    /** A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. */
+    /**
+     * A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded
+     * string.
+     */
     view: string;
     /** Authentication token. Requires scope: `none` */
     token: string;
@@ -237,7 +246,10 @@ export namespace Views {
      * Max length of 255 characters. Either `view_id` or `external_id` is required.
      */
     externalId?: string;
-    /** A [view object](/reference/surfaces/views). This must be a JSON-encoded string. */
+    /**
+     * A [view object](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded
+     * string.
+     */
     view?: string;
     /** A string that represents view state to protect against possible race conditions. */
     hash?: string;

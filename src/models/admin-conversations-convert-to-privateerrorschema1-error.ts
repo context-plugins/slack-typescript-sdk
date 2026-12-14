@@ -8,7 +8,8 @@ import {
 /** Schema for error response from admin.conversations.convertToPrivate */
 export type AdminConversationsConvertToPrivateerrorschema1Error = {
   error: AdminConversationsConvertToPrivateErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const adminConversationsConvertToPrivateerrorschema1ErrorSchema: Schema<A
   s.object<AdminConversationsConvertToPrivateerrorschema1Error>(
     {
       error: adminConversationsConvertToPrivateErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

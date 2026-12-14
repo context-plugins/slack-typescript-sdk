@@ -10,7 +10,8 @@ export type TeamAccessLogserrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: TeamAccessLogsErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -20,7 +21,7 @@ export const teamAccessLogserrorschema1Schema: Schema<TeamAccessLogserrorschema1
     {
       callstack: s.optional(s.string()),
       error: teamAccessLogsErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

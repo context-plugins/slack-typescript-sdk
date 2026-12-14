@@ -7,7 +7,8 @@ export type AuthRevokeerrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: AuthRevokeErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +17,7 @@ export const authRevokeerrorschema1Schema: Schema<AuthRevokeerrorschema1> = s.ob
   {
     callstack: s.optional(s.string()),
     error: authRevokeErrorEnumSchema,
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("False"), "False"),
   },
   { additionalProperties: s.json() },
 );

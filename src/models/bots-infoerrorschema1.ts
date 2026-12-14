@@ -7,7 +7,8 @@ export type BotsInfoerrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: BotsInfoErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +17,7 @@ export const botsInfoerrorschema1Schema: Schema<BotsInfoerrorschema1> = s.object
   {
     callstack: s.optional(s.string()),
     error: botsInfoErrorEnumSchema,
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("False"), "False"),
   },
   { additionalProperties: s.json() },
 );

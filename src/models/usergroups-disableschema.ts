@@ -8,14 +8,15 @@ import {
 
 /** Schema for successful response from usergroups.disable method */
 export type UsergroupsDisableschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   usergroup: SubteamUsergroupObject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const usergroupsDisableschemaProperties: s.Shape<UsergroupsDisableschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   usergroup: subteamUsergroupObjectInternalSchema,
 };
 

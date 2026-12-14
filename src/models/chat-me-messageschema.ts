@@ -4,7 +4,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 /** Schema for successful response from chat.meMessage method */
 export type ChatMeMessageschema = {
   channel?: string;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   ts?: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -12,7 +13,7 @@ export type ChatMeMessageschema = {
 
 const chatMeMessageschemaProperties: s.Shape<ChatMeMessageschema> = {
   channel: s.optional(s.string()),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   ts: s.optional(s.string()),
 };
 

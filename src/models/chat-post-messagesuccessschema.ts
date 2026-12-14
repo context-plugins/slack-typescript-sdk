@@ -6,7 +6,8 @@ import { messageobjectInternalSchema, messageobjectSchema, type Messageobject } 
 export type ChatPostMessagesuccessschema = {
   channel: string;
   message: Messageobject;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   ts: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -15,7 +16,7 @@ export type ChatPostMessagesuccessschema = {
 const chatPostMessagesuccessschemaProperties: s.Shape<ChatPostMessagesuccessschema> = {
   channel: s.string(),
   message: messageobjectInternalSchema,
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   ts: s.string(),
 };
 

@@ -200,7 +200,7 @@ export class Users {
   usersIdentity(
     request: Users.UsersIdentityRequest,
     options?: RequestOptions,
-  ): ApiPromise<Record<string, unknown>, ApiError> {
+  ): ApiPromise<unknown, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -212,7 +212,7 @@ export class Users {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: s.record(s.string(), s.unknown()) },
+        success: { kind: "json", schema: s.unknown() },
         errorFactory: ApiError,
       },
       options,

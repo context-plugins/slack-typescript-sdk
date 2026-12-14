@@ -7,7 +7,8 @@ export type DndEndDnderrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: DndEndDndErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +17,7 @@ export const dndEndDnderrorschema1Schema: Schema<DndEndDnderrorschema1> = s.obje
   {
     callstack: s.optional(s.string()),
     error: dndEndDndErrorEnumSchema,
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("False"), "False"),
   },
   { additionalProperties: s.json() },
 );

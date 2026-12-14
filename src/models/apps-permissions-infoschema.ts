@@ -5,7 +5,8 @@ import { infoSchema, type Info } from "./info.js";
 /** Schema for successful response from apps.permissions.info method */
 export type AppsPermissionsInfoschema = {
   info: Info;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -14,7 +15,7 @@ export const appsPermissionsInfoschemaSchema: Schema<AppsPermissionsInfoschema> 
   s.object<AppsPermissionsInfoschema>(
     {
       info: infoSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
     },
     { additionalProperties: s.json() },
   );

@@ -4,14 +4,15 @@ import { profile1InternalSchema, profile1Schema, type Profile1 } from "./profile
 
 /** Schema for successful response from users.setPhoto method */
 export type UsersSetPhotoschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   profile: Profile1;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const usersSetPhotoschemaProperties: s.Shape<UsersSetPhotoschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   profile: profile1InternalSchema,
 };
 

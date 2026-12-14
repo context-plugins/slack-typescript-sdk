@@ -32,11 +32,11 @@ Accessor: `client.pins` · Source: `src/resources/pins.ts` · 3 operations · Re
 
 ### pinsList
 
-- **Signature**: `pinsList(request: Pins.PinsListRequest, options?: RequestOptions): ApiPromise<Record<string, unknown>, ApiError>`
+- **Signature**: `pinsList(request: Pins.PinsListRequest, options?: RequestOptions): ApiPromise<unknown, ApiError>`
 - **Wire**: `GET /pins.list`
 - **Auth**: `slackAuth`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Record<string, unknown>` — a bare `application/json` map; the success type *is* the map
+- **Returns**: `unknown` — a bare `application/json` unknown; the success type *is* the unknown
 - **Error**: `SlackWebApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Pins.PinsListRequest` (3):

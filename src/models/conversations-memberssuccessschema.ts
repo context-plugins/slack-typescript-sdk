@@ -5,7 +5,8 @@ import { responseMetadataSchema, type ResponseMetadata } from "./response-metada
 /** Schema for successful response conversations.members method */
 export type ConversationsMemberssuccessschema = {
   members: string[];
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   responseMetadata: ResponseMetadata;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -13,7 +14,7 @@ export type ConversationsMemberssuccessschema = {
 
 const conversationsMemberssuccessschemaProperties: s.Shape<ConversationsMemberssuccessschema> = {
   members: s.array(s.string()),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   responseMetadata: responseMetadataSchema,
   _keysMap: {
     responseMetadata: "response_metadata",

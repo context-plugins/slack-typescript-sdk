@@ -5,7 +5,8 @@ import { responseMetadataSchema, type ResponseMetadata } from "./response-metada
 
 /** Schema for successful response apps.permissions.resources.list method */
 export type AppsPermissionsResourcesListsuccessschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   resources: Resource[];
   responseMetadata?: ResponseMetadata;
   /** Properties the service sent or accepts beyond those declared. */
@@ -15,7 +16,7 @@ export type AppsPermissionsResourcesListsuccessschema = {
 export const appsPermissionsResourcesListsuccessschemaSchema: Schema<AppsPermissionsResourcesListsuccessschema> =
   s.object<AppsPermissionsResourcesListsuccessschema>(
     {
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
       resources: s.array(s.lazy(() => resourceSchema)),
       responseMetadata: s.optional(s.lazy(() => responseMetadataSchema)),
       _keysMap: {

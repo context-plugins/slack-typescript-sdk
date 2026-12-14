@@ -78,11 +78,11 @@ Accessor: `client.users` · Source: `src/resources/users.ts` · 12 operations ·
 
 ### usersIdentity
 
-- **Signature**: `usersIdentity(request: Users.UsersIdentityRequest, options?: RequestOptions): ApiPromise<Record<string, unknown>, ApiError>`
+- **Signature**: `usersIdentity(request: Users.UsersIdentityRequest, options?: RequestOptions): ApiPromise<unknown, ApiError>`
 - **Wire**: `GET /users.identity`
 - **Auth**: `slackAuth`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Record<string, unknown>` — a bare `application/json` map; the success type *is* the map
+- **Returns**: `unknown` — a bare `application/json` unknown; the success type *is* the unknown
 - **Error**: `SlackWebApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Users.UsersIdentityRequest` (2):

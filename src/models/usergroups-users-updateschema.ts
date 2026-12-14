@@ -8,14 +8,15 @@ import {
 
 /** Schema for successful response from usergroups.users.update method */
 export type UsergroupsUsersUpdateschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   usergroup: SubteamUsergroupObject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const usergroupsUsersUpdateschemaProperties: s.Shape<UsergroupsUsersUpdateschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   usergroup: subteamUsergroupObjectInternalSchema,
 };
 

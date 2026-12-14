@@ -7,7 +7,8 @@ export type ChatMeMessageerrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: ChatMeMessageErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const chatMeMessageerrorschema1Schema: Schema<ChatMeMessageerrorschema1> 
     {
       callstack: s.optional(s.string()),
       error: chatMeMessageErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

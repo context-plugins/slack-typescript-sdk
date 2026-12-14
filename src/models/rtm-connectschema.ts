@@ -5,7 +5,8 @@ import { team1InternalSchema, team1Schema, type Team1 } from "./team1.js";
 
 /** Schema for successful response from rtm.connect method */
 export type RtmConnectschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   self: Self;
   team: Team1;
   url: string;
@@ -14,7 +15,7 @@ export type RtmConnectschema = {
 };
 
 const rtmConnectschemaProperties: s.Shape<RtmConnectschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   self: selfInternalSchema,
   team: team1InternalSchema,
   url: s.string(),
@@ -31,6 +32,7 @@ export const rtmConnectschemaSchema: Schema<RtmConnectschema> = s.lazySchema(() 
       ...rtmConnectschemaProperties,
       self: selfSchema,
       team: team1Schema,
+      url: s.string().check(s.url()),
     },
     { additionalProperties: s.json() },
   ),

@@ -6,9 +6,10 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
  */
 export type ConversationsOpensuccessschema = {
   alreadyOpen?: boolean;
-  channel: Record<string, unknown>;
+  channel: unknown;
   noOp?: boolean;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,9 +18,9 @@ export const conversationsOpensuccessschemaSchema: Schema<ConversationsOpensucce
   s.object<ConversationsOpensuccessschema>(
     {
       alreadyOpen: s.optional(s.boolean()),
-      channel: s.record(s.string(), s.unknown()),
+      channel: s.unknown(),
       noOp: s.optional(s.boolean()),
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
       _keysMap: {
         alreadyOpen: "already_open",
         noOp: "no_op",

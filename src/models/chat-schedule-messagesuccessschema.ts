@@ -6,7 +6,8 @@ import { messageInternalSchema, messageSchema, type Message } from "./message.js
 export type ChatScheduleMessagesuccessschema = {
   channel: string;
   message: Message;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   postAt: number;
   scheduledMessageId: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -16,7 +17,7 @@ export type ChatScheduleMessagesuccessschema = {
 const chatScheduleMessagesuccessschemaProperties: s.Shape<ChatScheduleMessagesuccessschema> = {
   channel: s.string(),
   message: messageInternalSchema,
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   postAt: s.int(),
   scheduledMessageId: s.string(),
   _keysMap: {

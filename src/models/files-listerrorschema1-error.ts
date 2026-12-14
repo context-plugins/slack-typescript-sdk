@@ -7,7 +7,8 @@ export type FilesListerrorschema1Error = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: FilesListErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const filesListerrorschema1ErrorSchema: Schema<FilesListerrorschema1Error
     {
       callstack: s.optional(s.string()),
       error: filesListErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

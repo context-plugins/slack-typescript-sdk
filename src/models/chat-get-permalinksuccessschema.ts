@@ -4,7 +4,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 /** Schema for successful response chat.getPermalink */
 export type ChatGetPermalinksuccessschema = {
   channel: string;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   permalink: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -12,7 +13,7 @@ export type ChatGetPermalinksuccessschema = {
 
 const chatGetPermalinksuccessschemaProperties: s.Shape<ChatGetPermalinksuccessschema> = {
   channel: s.string(),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   permalink: s.string(),
 };
 
@@ -26,6 +27,7 @@ export const chatGetPermalinksuccessschemaSchema: Schema<ChatGetPermalinksuccess
     {
       ...chatGetPermalinksuccessschemaProperties,
       channel: s.string().check(s.pattern("^[CGD][A-Z0-9]{8,}$")),
+      permalink: s.string().check(s.url()),
     },
     { additionalProperties: s.json() },
   ),

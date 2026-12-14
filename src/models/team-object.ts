@@ -13,7 +13,7 @@ export type TeamObject = {
   dateCreate?: number;
   deleted?: boolean;
   description?: string | null;
-  discoverable?: Record<string, unknown>;
+  discoverable?: unknown;
   domain: string;
   emailDomain: string;
   enterpriseId?: string;
@@ -47,7 +47,7 @@ const teamObjectProperties: s.Shape<TeamObject> = {
   dateCreate: s.optional(s.int()),
   deleted: s.optional(s.boolean()),
   description: s.optionalNullable(s.string()),
-  discoverable: s.optional(s.record(s.string(), s.unknown())),
+  discoverable: s.optional(s.unknown()),
   domain: s.string(),
   emailDomain: s.string(),
   enterpriseId: s.optional(s.string()),
@@ -100,6 +100,7 @@ export const teamObjectSchema: Schema<TeamObject> = s.lazySchema(() =>
   s.object<TeamObject>(
     {
       ...teamObjectProperties,
+      avatarBaseUrl: s.optional(s.string().check(s.url())),
       enterpriseId: s.optional(s.string().check(s.pattern("^[E][A-Z0-9]{8,}$"))),
       id: s.string().check(s.pattern("^[TE][A-Z0-9]{8,}$")),
     },

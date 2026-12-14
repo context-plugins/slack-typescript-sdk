@@ -4,8 +4,9 @@ import { pagingobjectSchema, type Pagingobject } from "./pagingobject.js";
 
 /** Schema for successful response from stars.list method */
 export type StarsListschema = {
-  items: Record<string, unknown>[];
-  ok: boolean;
+  items: unknown[];
+  /** @default "True" */
+  ok?: "True";
   paging?: Pagingobject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -13,8 +14,8 @@ export type StarsListschema = {
 
 export const starsListschemaSchema: Schema<StarsListschema> = s.object<StarsListschema>(
   {
-    items: s.array(s.record(s.string(), s.unknown())),
-    ok: s.boolean(),
+    items: s.array(s.unknown()),
+    ok: s.defaulted(s.literal("True"), "True"),
     paging: s.optional(s.lazy(() => pagingobjectSchema)),
   },
   { additionalProperties: s.json() },

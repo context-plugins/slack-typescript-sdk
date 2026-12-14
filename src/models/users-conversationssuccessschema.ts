@@ -7,16 +7,17 @@ import { responseMetadataSchema, type ResponseMetadata } from "./response-metada
  * not include `num_members` or `is_member`
  */
 export type UsersConversationssuccessschema = {
-  channels: Record<string, unknown>[];
-  ok: boolean;
+  channels: unknown[];
+  /** @default "True" */
+  ok?: "True";
   responseMetadata?: ResponseMetadata;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const usersConversationssuccessschemaProperties: s.Shape<UsersConversationssuccessschema> = {
-  channels: s.array(s.record(s.string(), s.unknown())),
-  ok: s.boolean(),
+  channels: s.array(s.unknown()),
+  ok: s.defaulted(s.literal("True"), "True"),
   responseMetadata: s.optional(s.lazy(() => responseMetadataSchema)),
   _keysMap: {
     responseMetadata: "response_metadata",
@@ -33,7 +34,7 @@ export const usersConversationssuccessschemaSchema: Schema<UsersConversationssuc
     s.object<UsersConversationssuccessschema>(
       {
         ...usersConversationssuccessschemaProperties,
-        channels: s.array(s.record(s.string(), s.unknown())).check(s.uniqueItems()),
+        channels: s.array(s.unknown()).check(s.uniqueItems()),
       },
       { additionalProperties: s.json() },
     ),

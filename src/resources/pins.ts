@@ -78,10 +78,7 @@ export class Pins {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  pinsList(
-    request: Pins.PinsListRequest,
-    options?: RequestOptions,
-  ): ApiPromise<Record<string, unknown>, ApiError> {
+  pinsList(request: Pins.PinsListRequest, options?: RequestOptions): ApiPromise<unknown, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -96,7 +93,7 @@ export class Pins {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: s.record(s.string(), s.unknown()) },
+        success: { kind: "json", schema: s.unknown() },
         errorFactory: ApiError,
       },
       options,

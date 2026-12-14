@@ -5,14 +5,15 @@ import { fileobjectInternalSchema, fileobjectSchema, type Fileobject } from "./f
 /** Schema for successful response files.upload method */
 export type FilesUploadschema = {
   file: Fileobject;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const filesUploadschemaProperties: s.Shape<FilesUploadschema> = {
   file: fileobjectInternalSchema,
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
 };
 
 export const filesUploadschemaInternalSchema: Schema<FilesUploadschema> = s.object<FilesUploadschema>(

@@ -7,7 +7,8 @@ export type RtmConnecterrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: RtmConnectErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +17,7 @@ export const rtmConnecterrorschema1Schema: Schema<RtmConnecterrorschema1> = s.ob
   {
     callstack: s.optional(s.string()),
     error: rtmConnectErrorEnumSchema,
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("False"), "False"),
   },
   { additionalProperties: s.json() },
 );

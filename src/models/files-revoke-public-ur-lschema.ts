@@ -5,14 +5,15 @@ import { fileobjectInternalSchema, fileobjectSchema, type Fileobject } from "./f
 /** Schema for successful response from files.revokePublicURL method */
 export type FilesRevokePublicUrLschema = {
   file: Fileobject;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const filesRevokePublicUrLschemaProperties: s.Shape<FilesRevokePublicUrLschema> = {
   file: fileobjectInternalSchema,
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
 };
 
 export const filesRevokePublicUrLschemaInternalSchema: Schema<FilesRevokePublicUrLschema> =

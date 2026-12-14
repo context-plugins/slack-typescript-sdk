@@ -5,6 +5,11 @@ import type { CoreClientOptions } from "./core/client-options.js";
 export type ClientOptions = SdkClientOptions & CoreClientOptions;
 
 type SdkClientOptions = ServerOptions & {
+  /**
+   * The one token requests every scope this grant declares unless `scope` narrows it.
+   *
+   * It has no environment variable.
+   */
   readonly slackAuth?: OAuth2AuthorizationCodeCredentials | undefined;
   readonly slackAuthStrategy?: OAuth2RefreshableTokenStrategy<OAuth2AuthorizationCodeCredentials> | undefined;
 };
@@ -14,7 +19,7 @@ type ServerOptions = {
     default?: {
       baseUrl?: string;
     };
-    authServer?: {
+    secondary?: {
       baseUrl?: string;
     };
   };

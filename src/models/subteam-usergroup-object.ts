@@ -4,13 +4,13 @@ import { prefsInternalSchema, prefsSchema, type Prefs } from "./prefs.js";
 
 export type SubteamUsergroupObject = {
   autoProvision: boolean;
-  autoType: Record<string, unknown>;
+  autoType: unknown;
   channelCount?: number;
   createdBy: string;
   dateCreate: number;
   dateDelete: number;
   dateUpdate: number;
-  deletedBy: Record<string, unknown>;
+  deletedBy: unknown;
   description: string;
   enterpriseSubteamId: string;
   handle: string;
@@ -30,13 +30,13 @@ export type SubteamUsergroupObject = {
 
 const subteamUsergroupObjectProperties: s.Shape<SubteamUsergroupObject> = {
   autoProvision: s.boolean(),
-  autoType: s.record(s.string(), s.unknown()),
+  autoType: s.unknown(),
   channelCount: s.optional(s.int()),
   createdBy: s.string(),
   dateCreate: s.int(),
   dateDelete: s.int(),
   dateUpdate: s.int(),
-  deletedBy: s.record(s.string(), s.unknown()),
+  deletedBy: s.unknown(),
   description: s.string(),
   enterpriseSubteamId: s.string(),
   handle: s.string(),

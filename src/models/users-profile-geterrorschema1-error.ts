@@ -10,7 +10,8 @@ export type UsersProfileGeterrorschema1Error = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: UsersProfileGetErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -20,7 +21,7 @@ export const usersProfileGeterrorschema1ErrorSchema: Schema<UsersProfileGeterror
     {
       callstack: s.optional(s.string()),
       error: usersProfileGetErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

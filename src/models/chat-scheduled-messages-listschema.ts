@@ -9,7 +9,8 @@ import {
 
 /** Schema for successful response from chat.scheduledMessages.list method */
 export type ChatScheduledMessagesListschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   responseMetadata: ResponseMetadata;
   scheduledMessages: ScheduledMessage[];
   /** Properties the service sent or accepts beyond those declared. */
@@ -17,7 +18,7 @@ export type ChatScheduledMessagesListschema = {
 };
 
 const chatScheduledMessagesListschemaProperties: s.Shape<ChatScheduledMessagesListschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   responseMetadata: responseMetadataSchema,
   scheduledMessages: s.array(s.lazy(() => scheduledMessageInternalSchema)),
   _keysMap: {

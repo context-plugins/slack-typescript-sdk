@@ -833,7 +833,7 @@ export namespace Files {
     file?: string;
     /** File contents via a POST variable. If omitting this parameter, you must provide a `file`. */
     content?: string;
-    /** A [file type](/types/file#file_types) identifier. */
+    /** A [file type](https://api.slack.com/types/file#file_types) identifier. */
     filetype?: string;
     /** Filename of file. */
     filename?: string;

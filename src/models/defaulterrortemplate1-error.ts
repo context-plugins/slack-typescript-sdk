@@ -6,7 +6,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
  * for this method.
  */
 export type Defaulterrortemplate1Error = {
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -14,7 +15,7 @@ export type Defaulterrortemplate1Error = {
 export const defaulterrortemplate1ErrorSchema: Schema<Defaulterrortemplate1Error> =
   s.object<Defaulterrortemplate1Error>(
     {
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

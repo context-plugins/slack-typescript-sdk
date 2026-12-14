@@ -4,14 +4,15 @@ import { teamObjectInternalSchema, teamObjectSchema, type TeamObject } from "./t
 
 /** Schema for successful response from team.info method */
 export type TeamInfoschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   team: TeamObject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const teamInfoschemaProperties: s.Shape<TeamInfoschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   team: teamObjectInternalSchema,
 };
 

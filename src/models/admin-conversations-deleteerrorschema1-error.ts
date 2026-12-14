@@ -8,7 +8,8 @@ import {
 /** Schema for error response from admin.conversations.delete */
 export type AdminConversationsDeleteerrorschema1Error = {
   error: AdminConversationsDeleteErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const adminConversationsDeleteerrorschema1ErrorSchema: Schema<AdminConver
   s.object<AdminConversationsDeleteerrorschema1Error>(
     {
       error: adminConversationsDeleteErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

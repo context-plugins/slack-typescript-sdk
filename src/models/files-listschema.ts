@@ -6,7 +6,8 @@ import { pagingobjectSchema, type Pagingobject } from "./pagingobject.js";
 /** Schema for successful response from files.list method */
 export type FilesListschema = {
   files: Fileobject[];
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   paging: Pagingobject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -14,7 +15,7 @@ export type FilesListschema = {
 
 const filesListschemaProperties: s.Shape<FilesListschema> = {
   files: s.array(s.lazy(() => fileobjectInternalSchema)),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   paging: pagingobjectSchema,
 };
 

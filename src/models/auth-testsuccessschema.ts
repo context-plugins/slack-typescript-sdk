@@ -5,7 +5,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 export type AuthTestsuccessschema = {
   botId?: string;
   isEnterpriseInstall?: boolean;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   team: string;
   teamId: string;
   url: string;
@@ -18,7 +19,7 @@ export type AuthTestsuccessschema = {
 const authTestsuccessschemaProperties: s.Shape<AuthTestsuccessschema> = {
   botId: s.optional(s.string()),
   isEnterpriseInstall: s.optional(s.boolean()),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   team: s.string(),
   teamId: s.string(),
   url: s.string(),

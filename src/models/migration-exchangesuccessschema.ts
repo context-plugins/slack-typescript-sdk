@@ -5,7 +5,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 export type MigrationExchangesuccessschema = {
   enterpriseId: string;
   invalidUserIds?: string[];
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   teamId: string;
   userIdMap?: Record<string, unknown>;
   /** Properties the service sent or accepts beyond those declared. */
@@ -15,7 +16,7 @@ export type MigrationExchangesuccessschema = {
 const migrationExchangesuccessschemaProperties: s.Shape<MigrationExchangesuccessschema> = {
   enterpriseId: s.string(),
   invalidUserIds: s.optional(s.array(s.string())),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   teamId: s.string(),
   userIdMap: s.optional(s.record(s.string(), s.unknown())),
   _keysMap: {

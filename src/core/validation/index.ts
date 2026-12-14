@@ -33,6 +33,7 @@ export {
   dateTime,
   rfc1123DateTime,
   unixSecondsDateTime,
+  intOrDigits,
   dateOnly,
   bytes,
   base64UrlBytes,
@@ -40,7 +41,7 @@ export {
   base32HexBytes,
   base16Bytes,
 } from "./entries.js";
-export { object, discriminatedUnion, enumOf, of, lazySchema, type Shape } from "./schema.js";
+export { object, discriminatedUnion, bestFit, enumOf, of, lazySchema, type Shape } from "./schema.js";
 export {
   minProperties,
   maxProperties,

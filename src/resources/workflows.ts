@@ -158,7 +158,8 @@ export namespace Workflows {
     workflowStepExecuteId: string;
     /**
      * Key-value object of outputs from your step. Keys of this object reflect the configured `key`
-     * properties of your [`outputs`](/reference/workflows/workflow_step#output) array from your
+     * properties of your
+     * [`outputs`](https://api.slack.com/reference/workflows/workflow_step#output) array from your
      * `workflow_step` object.
      */
     outputs?: string;
@@ -191,7 +192,7 @@ export namespace Workflows {
      * your app expects to receive when the workflow step starts. **Please note**: the embedded
      * variable format is set and replaced by the workflow system. You cannot create custom
      * variables that will be replaced at runtime. [Read more about variables in workflow steps
-     * here](/workflows/steps#variables).
+     * here](https://api.slack.com/workflows/steps#variables).
      */
     inputs?: string;
     /**

@@ -6,7 +6,8 @@ export type DndInfoschema = {
   dndEnabled: boolean;
   nextDndEndTs: number;
   nextDndStartTs: number;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   snoozeEnabled?: boolean;
   snoozeEndtime?: number;
   snoozeRemaining?: number;
@@ -19,7 +20,7 @@ export const dndInfoschemaSchema: Schema<DndInfoschema> = s.object<DndInfoschema
     dndEnabled: s.boolean(),
     nextDndEndTs: s.int(),
     nextDndStartTs: s.int(),
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("True"), "True"),
     snoozeEnabled: s.optional(s.boolean()),
     snoozeEndtime: s.optional(s.int()),
     snoozeRemaining: s.optional(s.int()),

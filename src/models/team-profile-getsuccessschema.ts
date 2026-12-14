@@ -4,14 +4,15 @@ import { profileInternalSchema, profileSchema, type Profile } from "./profile.js
 
 /** Schema for successful response from team.profile.get method */
 export type TeamProfileGetsuccessschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   profile: Profile;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const teamProfileGetsuccessschemaProperties: s.Shape<TeamProfileGetsuccessschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   profile: profileInternalSchema,
 };
 

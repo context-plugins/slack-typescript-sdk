@@ -23,7 +23,7 @@ export type ChannelObject = {
   isShared: boolean;
   isThreadOnly?: boolean;
   lastRead?: string;
-  latest?: Record<string, unknown>;
+  latest?: unknown;
   members: string[];
   name: string;
   nameNormalized: string;
@@ -60,7 +60,7 @@ const channelObjectProperties: s.Shape<ChannelObject> = {
   isShared: s.boolean(),
   isThreadOnly: s.optional(s.boolean()),
   lastRead: s.optional(s.string()),
-  latest: s.optional(s.record(s.string(), s.unknown())),
+  latest: s.optional(s.unknown()),
   members: s.array(s.string()),
   name: s.string(),
   nameNormalized: s.string(),

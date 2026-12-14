@@ -3,8 +3,9 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response conversations.info */
 export type ConversationsInfosuccessschema = {
-  channel: Record<string, unknown>;
-  ok: boolean;
+  channel: unknown;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -12,8 +13,8 @@ export type ConversationsInfosuccessschema = {
 export const conversationsInfosuccessschemaSchema: Schema<ConversationsInfosuccessschema> =
   s.object<ConversationsInfosuccessschema>(
     {
-      channel: s.record(s.string(), s.unknown()),
-      ok: s.boolean(),
+      channel: s.unknown(),
+      ok: s.defaulted(s.literal("True"), "True"),
     },
     { additionalProperties: s.json() },
   );

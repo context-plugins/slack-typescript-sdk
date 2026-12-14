@@ -9,7 +9,8 @@ import {
 /** Schema for successful response from users.profile.set method */
 export type UsersProfileSetschema = {
   emailPending?: string;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   profile: Userprofileobject;
   username: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -18,7 +19,7 @@ export type UsersProfileSetschema = {
 
 const usersProfileSetschemaProperties: s.Shape<UsersProfileSetschema> = {
   emailPending: s.optional(s.string()),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   profile: userprofileobjectInternalSchema,
   username: s.string(),
   _keysMap: {
@@ -33,6 +34,7 @@ export const usersProfileSetschemaSchema: Schema<UsersProfileSetschema> = s.lazy
   s.object<UsersProfileSetschema>(
     {
       ...usersProfileSetschemaProperties,
+      emailPending: s.optional(s.string().check(s.email())),
       profile: userprofileobjectSchema,
     },
     { additionalProperties: s.json() },

@@ -4,7 +4,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 /** Schema for successful response of chat.delete method */
 export type ChatDeletesuccessschema = {
   channel: string;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   ts: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -12,7 +13,7 @@ export type ChatDeletesuccessschema = {
 
 const chatDeletesuccessschemaProperties: s.Shape<ChatDeletesuccessschema> = {
   channel: s.string(),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   ts: s.string(),
 };
 

@@ -7,7 +7,8 @@ import {
 
 export type Errorsisreturnedwhenanerrorassociatesanuser = {
   error: ConversationsInviteErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   user?: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -16,7 +17,7 @@ export type Errorsisreturnedwhenanerrorassociatesanuser = {
 const errorsisreturnedwhenanerrorassociatesanuserProperties: s.Shape<Errorsisreturnedwhenanerrorassociatesanuser> =
   {
     error: conversationsInviteErrorEnumSchema,
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("False"), "False"),
     user: s.optional(s.string()),
   };
 

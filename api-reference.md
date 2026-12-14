@@ -13498,7 +13498,7 @@ if (result.ok) {
 | <code>dateStart?</code> | <code>number</code> | Call start time in UTC UNIX timestamp format |
 | <code>title?</code> | <code>string</code> | The name of the Call. |
 | <code>createdBy?</code> | <code>string</code> | The valid Slack user ID of the user who created this Call. When this method is called with a user token, the `created_by` field is optional and defaults to the authed user of the token. Otherwise, the field is required. |
-| <code>users?</code> | <code>string</code> | The list of users to register as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>users?</code> | <code>string</code> | The list of users to register as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 
 </dd>
 </dl>
@@ -13598,7 +13598,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:write` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
-| <code>id</code> | <code>string</code> | `id` returned when registering the call using the [`calls.add`](/methods/calls.add) method. |
+| <code>id</code> | <code>string</code> | `id` returned when registering the call using the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
 | <code>duration?</code> | <code>number</code> | Call duration in seconds |
 
 </dd>
@@ -13697,7 +13697,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>string</code> | `id` of the Call returned by the [`calls.add`](/methods/calls.add) method. |
+| <code>id</code> | <code>string</code> | `id` of the Call returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:read` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
 
@@ -13801,8 +13801,8 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:write` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
-| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](/methods/calls.add) method. |
-| <code>users</code> | <code>string</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
+| <code>users</code> | <code>string</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 
 </dd>
 </dl>
@@ -13904,8 +13904,8 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:write` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
-| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](/methods/calls.add) method. |
-| <code>users</code> | <code>string</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
+| <code>users</code> | <code>string</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 
 </dd>
 </dl>
@@ -14005,7 +14005,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:write` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
-| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](/methods/calls.add) method. |
+| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
 | <code>title?</code> | <code>string</code> | The name of the Call. |
 | <code>joinUrl?</code> | <code>string</code> | The URL required for a client to join the Call. |
 | <code>desktopAppJoinUrl?</code> | <code>string</code> | When supplied, available Slack clients will attempt to directly launch the 3rd-party Call with this URL. |
@@ -14114,8 +14114,8 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:write` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
-| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](/methods/calls.add) method. |
-| <code>users</code> | <code>string</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
+| <code>users</code> | <code>string</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 
 </dd>
 </dl>
@@ -14217,8 +14217,8 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `calls:write` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
-| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](/methods/calls.add) method. |
-| <code>users</code> | <code>string</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id</code> | <code>string</code> | `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. |
+| <code>users</code> | <code>string</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 
 </dd>
 </dl>
@@ -14316,7 +14316,7 @@ if (result.ok) {
 | <code>token?</code> | <code>string</code> | Authentication token. Requires scope: `chat:write` |
 | <code>ts?</code> | <code>number</code> | Timestamp of the message to be deleted. |
 | <code>channel?</code> | <code>string</code> | Channel containing the message to be deleted. |
-| <code>asUser?</code> | <code>boolean</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope. |
+| <code>asUser?</code> | <code>boolean</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](https://api.slack.com/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope. |
 
 </dd>
 </dl>
@@ -14420,7 +14420,7 @@ if (result.ok) {
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
 | <code>channel</code> | <code>string</code> | The channel the scheduled_message is posting to |
 | <code>scheduledMessageId</code> | <code>string</code> | `scheduled_message_id` returned from call to chat.scheduleMessage |
-| <code>asUser?</code> | <code>boolean</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope. |
+| <code>asUser?</code> | <code>boolean</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](https://api.slack.com/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope. |
 
 </dd>
 </dl>
@@ -14942,8 +14942,8 @@ if (result.ok) {
 | <code>channel?</code> | <code>string</code> | Channel, private group, or DM channel to send message to. Can be an encoded ID, or a name. See [below](#channels) for more details. |
 | <code>text?</code> | <code>string</code> | How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail. |
 | <code>postAt?</code> | <code>string</code> | Unix EPOCH timestamp of time in future to send the message. |
-| <code>parse?</code> | <code>string</code> | Change how messages are treated. Defaults to `none`. See [chat.postMessage](chat.postMessage#formatting). |
-| <code>asUser?</code> | <code>boolean</code> | Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See [chat.postMessage](chat.postMessage#authorship). |
+| <code>parse?</code> | <code>string</code> | Change how messages are treated. Defaults to `none`. See [chat.postMessage](https://api.slack.com/methods/chat.postMessage#formatting). |
+| <code>asUser?</code> | <code>boolean</code> | Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See [chat.postMessage](https://api.slack.com/methods/chat.postMessage#authorship). |
 | <code>linkNames?</code> | <code>boolean</code> | Find and link channel names and usernames. |
 | <code>attachments?</code> | <code>string</code> | A JSON-based array of structured attachments, presented as a URL-encoded string. |
 | <code>blocks?</code> | <code>string</code> | A JSON-based array of structured blocks, presented as a URL-encoded string. |
@@ -15259,12 +15259,12 @@ if (result.ok) {
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
 | <code>channel</code> | <code>string</code> | Channel containing the message to be updated. |
 | <code>ts</code> | <code>string</code> | Timestamp of the message to be updated. |
-| <code>asUser?</code> | <code>string</code> | Pass true to update the message as the authed user. [Bot users](/bot-users) in this context are considered authed users. |
+| <code>asUser?</code> | <code>string</code> | Pass true to update the message as the authed user. [Bot users](https://api.slack.com/bot-users) in this context are considered authed users. |
 | <code>attachments?</code> | <code>string</code> | A JSON-based array of structured attachments, presented as a URL-encoded string. This field is required when not presenting `text`. If you don't include this field, the message's previous `attachments` will be retained. To remove previous `attachments`, include an empty array for this field. |
-| <code>blocks?</code> | <code>string</code> | A JSON-based array of [structured blocks](/block-kit/building), presented as a URL-encoded string. If you don't include this field, the message's previous `blocks` will be retained. To remove previous `blocks`, include an empty array for this field. |
+| <code>blocks?</code> | <code>string</code> | A JSON-based array of [structured blocks](https://api.slack.com/block-kit/building), presented as a URL-encoded string. If you don't include this field, the message's previous `blocks` will be retained. To remove previous `blocks`, include an empty array for this field. |
 | <code>linkNames?</code> | <code>string</code> | Find and link channel names and usernames. Defaults to `none`. If you do not specify a value for this field, the original value set for the message will be overwritten with the default, `none`. |
 | <code>parse?</code> | <code>string</code> | Change how messages are treated. Defaults to `client`, unlike `chat.postMessage`. Accepts either `none` or `full`. If you do not specify a value for this field, the original value set for the message will be overwritten with the default, `client`. |
-| <code>text?</code> | <code>string</code> | New text for the message, using the [default formatting rules](/reference/surfaces/formatting). It's not required when presenting `blocks` or `attachments`. |
+| <code>text?</code> | <code>string</code> | New text for the message, using the [default formatting rules](https://api.slack.com/reference/surfaces/formatting). It's not required when presenting `blocks` or `attachments`. |
 
 </dd>
 </dl>
@@ -19120,7 +19120,7 @@ if (result.ok) {
 | <code>token?</code> | <code>string</code> | Authentication token. Requires scope: `files:write:user` |
 | <code>file?</code> | <code>string</code> | File contents via `multipart/form-data`. If omitting this parameter, you must submit `content`. |
 | <code>content?</code> | <code>string</code> | File contents via a POST variable. If omitting this parameter, you must provide a `file`. |
-| <code>filetype?</code> | <code>string</code> | A [file type](/types/file#file_types) identifier. |
+| <code>filetype?</code> | <code>string</code> | A [file type](https://api.slack.com/types/file#file_types) identifier. |
 | <code>filename?</code> | <code>string</code> | Filename of file. |
 | <code>title?</code> | <code>string</code> | Title of file. |
 | <code>initialComment?</code> | <code>string</code> | The message text introducing the file in specified `channels`. |
@@ -20346,7 +20346,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>pinsList(request: Pins.PinsListRequest, options?: RequestOptions): ApiPromise&lt;Record&lt;string, unknown&gt;, ApiError&gt;</code></summary>
+<summary><code>pinsList(request: Pins.PinsListRequest, options?: RequestOptions): ApiPromise&lt;unknown, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -20373,7 +20373,7 @@ try {
     channel: "some example string",
     contentType: ContentType.ApplicationXWwwFormUrlencoded,
   });
-  // TODO: Handle 'response' of type Record<string, unknown>
+  // TODO: Handle 'response' of type unknown
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -20397,7 +20397,7 @@ const result = await client.pins
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Record<string, unknown>
+  // TODO: Use 'result.value' of type unknown
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -20427,12 +20427,12 @@ if (result.ok) {
 
 **Direct**: `await client.pins.pinsList(request)`
 
-- **OnSuccess**: <code>Record&lt;string, unknown&gt;</code>
+- **OnSuccess**: <code>unknown</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.pins.pinsList(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Record&lt;string, unknown&gt;, ApiError&gt;</code>, with `result.value` of type <code>Record&lt;string, unknown&gt;</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;unknown, ApiError&gt;</code>, with `result.value` of type <code>unknown</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[SlackWebApiError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -23752,7 +23752,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>usersIdentity(request: Users.UsersIdentityRequest, options?: RequestOptions): ApiPromise&lt;Record&lt;string, unknown&gt;, ApiError&gt;</code></summary>
+<summary><code>usersIdentity(request: Users.UsersIdentityRequest, options?: RequestOptions): ApiPromise&lt;unknown, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -23777,7 +23777,7 @@ try {
   const response = await client.users.usersIdentity({
     contentType: ContentType.ApplicationXWwwFormUrlencoded,
   });
-  // TODO: Handle 'response' of type Record<string, unknown>
+  // TODO: Handle 'response' of type unknown
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -23797,7 +23797,7 @@ const result = await client.users
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Record<string, unknown>
+  // TODO: Use 'result.value' of type unknown
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -23826,12 +23826,12 @@ if (result.ok) {
 
 **Direct**: `await client.users.usersIdentity(request)`
 
-- **OnSuccess**: <code>Record&lt;string, unknown&gt;</code>
+- **OnSuccess**: <code>unknown</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.users.usersIdentity(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Record&lt;string, unknown&gt;, ApiError&gt;</code>, with `result.value` of type <code>Record&lt;string, unknown&gt;</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;unknown, ApiError&gt;</code>, with `result.value` of type <code>unknown</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[SlackWebApiError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -24893,7 +24893,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>triggerId</code> | <code>string</code> | Exchange a trigger to post to the user. |
-| <code>view</code> | <code>string</code> | A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view</code> | <code>string</code> | A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `none` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
 
@@ -24996,7 +24996,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>userId</code> | <code>string</code> | `id` of the user you want publish a view to. |
-| <code>view</code> | <code>string</code> | A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view</code> | <code>string</code> | A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>hash?</code> | <code>string</code> | A string that represents view state to protect against possible race conditions. |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `none` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
@@ -25100,7 +25100,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>triggerId</code> | <code>string</code> | Exchange a trigger to post to the user. |
-| <code>view</code> | <code>string</code> | A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view</code> | <code>string</code> | A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `none` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
 
@@ -25197,7 +25197,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>viewId?</code> | <code>string</code> | A unique identifier of the view to be updated. Either `view_id` or `external_id` is required. |
 | <code>externalId?</code> | <code>string</code> | A unique identifier of the view set by the developer. Must be unique for all views on a team. Max length of 255 characters. Either `view_id` or `external_id` is required. |
-| <code>view?</code> | <code>string</code> | A [view object](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view?</code> | <code>string</code> | A [view object](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>hash?</code> | <code>string</code> | A string that represents view state to protect against possible race conditions. |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `none` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
@@ -25303,7 +25303,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>workflowStepExecuteId</code> | <code>string</code> | Context identifier that maps to the correct workflow step execution. |
-| <code>outputs?</code> | <code>string</code> | Key-value object of outputs from your step. Keys of this object reflect the configured `key` properties of your [`outputs`](/reference/workflows/workflow_step#output) array from your `workflow_step` object. |
+| <code>outputs?</code> | <code>string</code> | Key-value object of outputs from your step. Keys of this object reflect the configured `key` properties of your [`outputs`](https://api.slack.com/reference/workflows/workflow_step#output) array from your `workflow_step` object. |
 | <code>token</code> | <code>string</code> | Authentication token. Requires scope: `workflow.steps:execute` |
 | <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
 
@@ -25507,7 +25507,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>workflowStepEditId</code> | <code>string</code> | A context identifier provided with `view_submission` payloads used to call back to `workflows.updateStep`. |
-| <code>inputs?</code> | <code>string</code> | A JSON key-value map of inputs required from a user during configuration. This is the data your app expects to receive when the workflow step starts. **Please note**: the embedded variable format is set and replaced by the workflow system. You cannot create custom variables that will be replaced at runtime. [Read more about variables in workflow steps here](/workflows/steps#variables). |
+| <code>inputs?</code> | <code>string</code> | A JSON key-value map of inputs required from a user during configuration. This is the data your app expects to receive when the workflow step starts. **Please note**: the embedded variable format is set and replaced by the workflow system. You cannot create custom variables that will be replaced at runtime. [Read more about variables in workflow steps here](https://api.slack.com/workflows/steps#variables). |
 | <code>outputs?</code> | <code>string</code> | An JSON array of output objects used during step execution. This is the data your app agrees to provide when your workflow step was executed. |
 | <code>stepName?</code> | <code>string</code> | An optional field that can be used to override the step name that is shown in the Workflow Builder. |
 | <code>stepImageUrl?</code> | <code>string</code> | An optional field that can be used to override app image that is shown in the Workflow Builder. |

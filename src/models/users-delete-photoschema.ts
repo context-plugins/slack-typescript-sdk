@@ -3,14 +3,15 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response from users.deletePhoto method */
 export type UsersDeletePhotoschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 export const usersDeletePhotoschemaSchema: Schema<UsersDeletePhotoschema> = s.object<UsersDeletePhotoschema>(
   {
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("True"), "True"),
   },
   { additionalProperties: s.json() },
 );

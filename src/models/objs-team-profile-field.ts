@@ -8,7 +8,7 @@ export type ObjsTeamProfileField = {
   id: string;
   isHidden?: boolean;
   label: string;
-  options?: Record<string, unknown>;
+  options?: unknown;
   ordering: number;
   possibleValues?: string[] | null;
   type: Type;
@@ -22,7 +22,7 @@ const objsTeamProfileFieldProperties: s.Shape<ObjsTeamProfileField> = {
   id: s.string(),
   isHidden: s.optional(s.boolean()),
   label: s.string(),
-  options: s.optional(s.record(s.string(), s.unknown())),
+  options: s.optional(s.unknown()),
   ordering: s.float64(),
   possibleValues: s.optionalNullable(s.array(s.string())),
   type: typeSchema,

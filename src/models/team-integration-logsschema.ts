@@ -6,7 +6,8 @@ import { pagingobjectSchema, type Pagingobject } from "./pagingobject.js";
 /** Schema for successful response from team.integrationLogs method */
 export type TeamIntegrationLogsschema = {
   logs: Log[];
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   paging: Pagingobject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -14,7 +15,7 @@ export type TeamIntegrationLogsschema = {
 
 const teamIntegrationLogsschemaProperties: s.Shape<TeamIntegrationLogsschema> = {
   logs: s.array(s.lazy(() => logInternalSchema)),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   paging: pagingobjectSchema,
 };
 

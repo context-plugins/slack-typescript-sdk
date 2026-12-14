@@ -6,7 +6,8 @@ import { pagingobjectSchema, type Pagingobject } from "./pagingobject.js";
 /** Schema for successful response from team.accessLogs method */
 export type TeamAccessLogsschema = {
   logins: Login[];
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   paging: Pagingobject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -14,7 +15,7 @@ export type TeamAccessLogsschema = {
 
 const teamAccessLogsschemaProperties: s.Shape<TeamAccessLogsschema> = {
   logins: s.array(s.lazy(() => loginInternalSchema)),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   paging: pagingobjectSchema,
 };
 

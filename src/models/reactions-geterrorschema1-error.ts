@@ -7,7 +7,8 @@ export type ReactionsGeterrorschema1Error = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: ReactionsGetErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const reactionsGeterrorschema1ErrorSchema: Schema<ReactionsGeterrorschema
     {
       callstack: s.optional(s.string()),
       error: reactionsGetErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

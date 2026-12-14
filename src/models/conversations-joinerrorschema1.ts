@@ -11,7 +11,8 @@ export type ConversationsJoinerrorschema1 = {
   callstack?: string;
   error: ConversationsJoinErrorEnum;
   needed?: string;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   provided?: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -23,7 +24,7 @@ export const conversationsJoinerrorschema1Schema: Schema<ConversationsJoinerrors
       callstack: s.optional(s.string()),
       error: conversationsJoinErrorEnumSchema,
       needed: s.optional(s.string()),
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
       provided: s.optional(s.string()),
     },
     { additionalProperties: s.json() },

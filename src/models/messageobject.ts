@@ -13,7 +13,7 @@ import {
   type FileCommentObject,
 } from "./file-comment-object.js";
 import { fileobjectInternalSchema, fileobjectSchema, type Fileobject } from "./fileobject.js";
-import { icons1Schema, type Icons1 } from "./icons1.js";
+import { icons1InternalSchema, icons1Schema, type Icons1 } from "./icons1.js";
 import {
   objsUserProfileShortInternalSchema,
   objsUserProfileShortSchema,
@@ -28,7 +28,7 @@ export type Messageobject = {
    * definition namespace.
    */
   blocks?: BlockKitblock[];
-  botId?: Record<string, unknown>;
+  botId?: unknown;
   botProfile?: BotProfileObject;
   clientMsgId?: string;
   comment?: FileCommentObject;
@@ -74,14 +74,14 @@ export type Messageobject = {
 const messageobjectProperties: s.Shape<Messageobject> = {
   attachments: s.optional(s.array(s.lazy(() => attachmentSchema))),
   blocks: s.optional(s.array(s.lazy(() => blockKitblockSchema))),
-  botId: s.optional(s.record(s.string(), s.unknown())),
+  botId: s.optional(s.unknown()),
   botProfile: s.optional(s.lazy(() => botProfileObjectInternalSchema)),
   clientMsgId: s.optional(s.string()),
   comment: s.optional(s.lazy(() => fileCommentObjectInternalSchema)),
   displayAsBot: s.optional(s.boolean()),
   file: s.optional(s.lazy(() => fileobjectInternalSchema)),
   files: s.optional(s.array(s.lazy(() => fileobjectInternalSchema))),
-  icons: s.optional(s.lazy(() => icons1Schema)),
+  icons: s.optional(s.lazy(() => icons1InternalSchema)),
   inviter: s.optional(s.string()),
   isDelayedMessage: s.optional(s.boolean()),
   isIntro: s.optional(s.boolean()),
@@ -151,10 +151,12 @@ export const messageobjectSchema: Schema<Messageobject> = s.lazySchema(() =>
       comment: s.optional(s.lazy(() => fileCommentObjectSchema)),
       file: s.optional(s.lazy(() => fileobjectSchema)),
       files: s.optional(s.array(s.lazy(() => fileobjectSchema)).check(s.minLength(1), s.uniqueItems())),
+      icons: s.optional(s.lazy(() => icons1Schema)),
       inviter: s.optional(s.string().check(s.pattern("^[UW][A-Z0-9]{2,}$"))),
       lastRead: s.optional(s.string().check(s.pattern("^\\d{10}\\.\\d{6}$"))),
       latestReply: s.optional(s.string().check(s.pattern("^\\d{10}\\.\\d{6}$"))),
       parentUserId: s.optional(s.string().check(s.pattern("^[UW][A-Z0-9]{2,}$"))),
+      permalink: s.optional(s.string().check(s.url())),
       pinnedTo: s.optional(s.array(s.string().check(s.pattern("^[CGD][A-Z0-9]{8,}$")))),
       reactions: s.optional(s.array(s.lazy(() => reactionobjectSchema))),
       replyUsers: s.optional(

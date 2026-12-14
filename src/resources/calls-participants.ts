@@ -121,11 +121,11 @@ export namespace CallsParticipants {
     /** Authentication token. Requires scope: `calls:write` */
     token: string;
     contentType: ContentType;
-    /** `id` returned by the [`calls.add`](/methods/calls.add) method. */
+    /** `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. */
     id: string;
     /**
      * The list of users to add as participants in the Call. [Read more on how to specify users
-     * here](/apis/calls#users).
+     * here](https://api.slack.com/apis/calls#users).
      */
     users: string;
   };
@@ -134,11 +134,11 @@ export namespace CallsParticipants {
     /** Authentication token. Requires scope: `calls:write` */
     token: string;
     contentType: ContentType;
-    /** `id` returned by the [`calls.add`](/methods/calls.add) method. */
+    /** `id` returned by the [`calls.add`](https://api.slack.com/methods/calls.add) method. */
     id: string;
     /**
      * The list of users to remove as participants in the Call. [Read more on how to specify users
-     * here](/apis/calls#users).
+     * here](https://api.slack.com/apis/calls#users).
      */
     users: string;
   };

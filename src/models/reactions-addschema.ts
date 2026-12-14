@@ -3,14 +3,15 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response from reactions.add method */
 export type ReactionsAddschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 export const reactionsAddschemaSchema: Schema<ReactionsAddschema> = s.object<ReactionsAddschema>(
   {
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("True"), "True"),
   },
   { additionalProperties: s.json() },
 );

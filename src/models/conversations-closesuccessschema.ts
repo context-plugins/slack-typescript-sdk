@@ -5,7 +5,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 export type ConversationsClosesuccessschema = {
   alreadyClosed?: boolean;
   noOp?: boolean;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -15,7 +16,7 @@ export const conversationsClosesuccessschemaSchema: Schema<ConversationsClosesuc
     {
       alreadyClosed: s.optional(s.boolean()),
       noOp: s.optional(s.boolean()),
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
       _keysMap: {
         alreadyClosed: "already_closed",
         noOp: "no_op",

@@ -3,7 +3,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response conversations.archive method */
 export type ConversationsArchivesuccessschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -11,7 +12,7 @@ export type ConversationsArchivesuccessschema = {
 export const conversationsArchivesuccessschemaSchema: Schema<ConversationsArchivesuccessschema> =
   s.object<ConversationsArchivesuccessschema>(
     {
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
     },
     { additionalProperties: s.json() },
   );

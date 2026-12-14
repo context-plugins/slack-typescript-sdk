@@ -62,11 +62,6 @@ import { Views } from "./resources/views.js";
 import { Workflows } from "./resources/workflows.js";
 import { buildServers, type Servers } from "./servers.js";
 
-/**
- * One way to interact with the Slack platform is its HTTP RPC-based Web API, a collection of
- * methods requiring OAuth 2.0-based user, bot, or workspace tokens blessed with related OAuth
- * scopes.
- */
 export class SlackWebApiClient {
   readonly #rawClient: RawClient;
   readonly #servers: Servers;
@@ -130,7 +125,7 @@ export class SlackWebApiClient {
 
   constructor(options: ClientOptions = {}) {
     this.#rawClient = new RawClient({
-      ...buildCoreClientOptions(options, "SLACK_WEB_API_CLIENT_LOG"),
+      ...buildCoreClientOptions(options, "SLACK_WEB_API_LOG"),
       defaultHeaders: [
         { name: "User-Agent", value: "SlackWebApiClient/1.7.0 TypeScript", schema: s.string() },
         { name: "X-APIMatic-Lang", value: "TypeScript", schema: s.string() },

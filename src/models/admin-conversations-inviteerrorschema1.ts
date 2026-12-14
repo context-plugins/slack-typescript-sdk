@@ -8,7 +8,8 @@ import {
 /** Schema for error response from admin.conversations.invite */
 export type AdminConversationsInviteerrorschema1 = {
   error: AdminConversationsInviteErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const adminConversationsInviteerrorschema1Schema: Schema<AdminConversatio
   s.object<AdminConversationsInviteerrorschema1>(
     {
       error: adminConversationsInviteErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

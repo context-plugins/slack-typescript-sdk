@@ -17,7 +17,8 @@ export type ConversationsInviteerrorschema11 = {
   error?: ConversationsInviteErrorEnum;
   errors?: Errorsisreturnedwhenanerrorassociatesanuser[];
   needed?: string;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   provided?: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -28,7 +29,7 @@ const conversationsInviteerrorschema11Properties: s.Shape<ConversationsInviteerr
   error: s.optional(s.lazy(() => conversationsInviteErrorEnumSchema)),
   errors: s.optional(s.array(s.lazy(() => errorsisreturnedwhenanerrorassociatesanuserInternalSchema))),
   needed: s.optional(s.string()),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("False"), "False"),
   provided: s.optional(s.string()),
 };
 

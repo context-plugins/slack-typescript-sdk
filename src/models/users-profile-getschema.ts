@@ -8,14 +8,15 @@ import {
 
 /** Schema for successful response from users.profile.get method */
 export type UsersProfileGetschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   profile: Userprofileobject;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const usersProfileGetschemaProperties: s.Shape<UsersProfileGetschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   profile: userprofileobjectInternalSchema,
 };
 

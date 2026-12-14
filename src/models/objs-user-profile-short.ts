@@ -49,6 +49,7 @@ export const objsUserProfileShortSchema: Schema<ObjsUserProfileShort> = s.lazySc
   s.object<ObjsUserProfileShort>(
     {
       ...objsUserProfileShortProperties,
+      image72: s.string().check(s.url()),
       team: s.string().check(s.pattern("^[TE][A-Z0-9]{8,}$")),
     },
     { additionalProperties: s.json() },

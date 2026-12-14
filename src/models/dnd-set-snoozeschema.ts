@@ -3,7 +3,8 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response from dnd.setSnooze method */
 export type DndSetSnoozeschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   snoozeEnabled: boolean;
   snoozeEndtime: number;
   snoozeRemaining: number;
@@ -13,7 +14,7 @@ export type DndSetSnoozeschema = {
 
 export const dndSetSnoozeschemaSchema: Schema<DndSetSnoozeschema> = s.object<DndSetSnoozeschema>(
   {
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("True"), "True"),
     snoozeEnabled: s.boolean(),
     snoozeEndtime: s.int(),
     snoozeRemaining: s.int(),

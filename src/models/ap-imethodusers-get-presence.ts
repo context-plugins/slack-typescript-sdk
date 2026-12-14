@@ -7,7 +7,8 @@ export type ApImethodusersGetPresence = {
   connectionCount?: number;
   lastActivity?: number;
   manualAway?: boolean;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   online?: boolean;
   presence: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -21,7 +22,7 @@ export const apImethodusersGetPresenceSchema: Schema<ApImethodusersGetPresence> 
       connectionCount: s.optional(s.int()),
       lastActivity: s.optional(s.int()),
       manualAway: s.optional(s.boolean()),
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
       online: s.optional(s.boolean()),
       presence: s.string(),
       _keysMap: {

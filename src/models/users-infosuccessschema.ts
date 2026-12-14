@@ -3,16 +3,17 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response from users.info method */
 export type UsersInfosuccessschema = {
-  ok: boolean;
-  user: Record<string, unknown>;
+  /** @default "True" */
+  ok?: "True";
+  user: unknown;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 export const usersInfosuccessschemaSchema: Schema<UsersInfosuccessschema> = s.object<UsersInfosuccessschema>(
   {
-    ok: s.boolean(),
-    user: s.record(s.string(), s.unknown()),
+    ok: s.defaulted(s.literal("True"), "True"),
+    user: s.unknown(),
   },
   { additionalProperties: s.json() },
 );

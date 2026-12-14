@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { iconsSchema, type Icons } from "./icons.js";
+import { iconsInternalSchema, iconsSchema, type Icons } from "./icons.js";
 
 export type BotProfileObject = {
   appId: string;
@@ -17,7 +17,7 @@ export type BotProfileObject = {
 const botProfileObjectProperties: s.Shape<BotProfileObject> = {
   appId: s.string(),
   deleted: s.boolean(),
-  icons: iconsSchema,
+  icons: iconsInternalSchema,
   id: s.string(),
   name: s.string(),
   teamId: s.string(),
@@ -38,6 +38,7 @@ export const botProfileObjectSchema: Schema<BotProfileObject> = s.lazySchema(() 
     {
       ...botProfileObjectProperties,
       appId: s.string().check(s.pattern("^A[A-Z0-9]{1,}$")),
+      icons: iconsSchema,
       id: s.string().check(s.pattern("^B[A-Z0-9]{8,}$")),
       teamId: s.string().check(s.pattern("^[T][A-Z0-9]{2,}$")),
     },

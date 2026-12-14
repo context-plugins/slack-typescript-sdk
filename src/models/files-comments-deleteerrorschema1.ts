@@ -10,7 +10,8 @@ export type FilesCommentsDeleteerrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: FilesCommentsDeleteErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -20,7 +21,7 @@ export const filesCommentsDeleteerrorschema1Schema: Schema<FilesCommentsDeleteer
     {
       callstack: s.optional(s.string()),
       error: filesCommentsDeleteErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

@@ -3,14 +3,15 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response from dialog.open method */
 export type DialogOpenschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 export const dialogOpenschemaSchema: Schema<DialogOpenschema> = s.object<DialogOpenschema>(
   {
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("True"), "True"),
   },
   { additionalProperties: s.json() },
 );

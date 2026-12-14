@@ -4,14 +4,15 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 /** Schema for successful response from chat.postEphemeral method */
 export type ChatPostEphemeralsuccessschema = {
   messageTs: string;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const chatPostEphemeralsuccessschemaProperties: s.Shape<ChatPostEphemeralsuccessschema> = {
   messageTs: s.string(),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   _keysMap: {
     messageTs: "message_ts",
   },

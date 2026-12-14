@@ -8,13 +8,24 @@ export type Icons1 = {
   additionalProperties?: Record<string, JsonValue>;
 };
 
-export const icons1Schema: Schema<Icons1> = s.object<Icons1>(
-  {
-    emoji: s.optional(s.string()),
-    image64: s.optional(s.string()),
-    _keysMap: {
-      image64: "image_64",
-    },
+const icons1Properties: s.Shape<Icons1> = {
+  emoji: s.optional(s.string()),
+  image64: s.optional(s.string()),
+  _keysMap: {
+    image64: "image_64",
   },
-  { additionalProperties: s.json() },
+};
+
+export const icons1InternalSchema: Schema<Icons1> = s.object<Icons1>(icons1Properties, {
+  additionalProperties: s.json(),
+});
+
+export const icons1Schema: Schema<Icons1> = s.lazySchema(() =>
+  s.object<Icons1>(
+    {
+      ...icons1Properties,
+      image64: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
 );

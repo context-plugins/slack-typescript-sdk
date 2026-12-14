@@ -6,7 +6,8 @@ import { messageobject1Schema, type Messageobject1 } from "./messageobject1.js";
 export type ChatUpdatesuccessschema = {
   channel: string;
   message: Messageobject1;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   text: string;
   ts: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -18,7 +19,7 @@ export const chatUpdatesuccessschemaSchema: Schema<ChatUpdatesuccessschema> =
     {
       channel: s.string(),
       message: messageobject1Schema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
       text: s.string(),
       ts: s.string(),
     },

@@ -8,8 +8,9 @@ import {
 
 /** Schema for successful response from conversations.join method */
 export type ConversationsJoinsuccessschema = {
-  channel: Record<string, unknown>;
-  ok: boolean;
+  channel: unknown;
+  /** @default "True" */
+  ok?: "True";
   responseMetadata?: Responsemetadata3;
   warning?: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -17,8 +18,8 @@ export type ConversationsJoinsuccessschema = {
 };
 
 const conversationsJoinsuccessschemaProperties: s.Shape<ConversationsJoinsuccessschema> = {
-  channel: s.record(s.string(), s.unknown()),
-  ok: s.boolean(),
+  channel: s.unknown(),
+  ok: s.defaulted(s.literal("True"), "True"),
   responseMetadata: s.optional(s.lazy(() => responsemetadata3InternalSchema)),
   warning: s.optional(s.string()),
   _keysMap: {

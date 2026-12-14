@@ -5,10 +5,11 @@ import { messageobjectInternalSchema, messageobjectSchema, type Messageobject } 
 /** Schema for successful response from conversations.history method */
 export type ConversationsHistorysuccessschema = {
   channelActionsCount: number;
-  channelActionsTs: Record<string, unknown>;
+  channelActionsTs: unknown;
   hasMore: boolean;
   messages: Messageobject[];
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   pinCount: number;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -16,10 +17,10 @@ export type ConversationsHistorysuccessschema = {
 
 const conversationsHistorysuccessschemaProperties: s.Shape<ConversationsHistorysuccessschema> = {
   channelActionsCount: s.int(),
-  channelActionsTs: s.record(s.string(), s.unknown()),
+  channelActionsTs: s.unknown(),
   hasMore: s.boolean(),
   messages: s.array(s.lazy(() => messageobjectInternalSchema)),
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   pinCount: s.int(),
   _keysMap: {
     channelActionsCount: "channel_actions_count",

@@ -7,7 +7,8 @@ export type StarsRemoveerrorschema1Error = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: StarsRemoveErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const starsRemoveerrorschema1ErrorSchema: Schema<StarsRemoveerrorschema1E
     {
       callstack: s.optional(s.string()),
       error: starsRemoveErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

@@ -8,7 +8,8 @@ import {
 /** Schema for error response from admin.conversations.disconnectShared */
 export type AdminConversationsDisconnectSharederrorschema1 = {
   error: AdminConversationsDisconnectSharedErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const adminConversationsDisconnectSharederrorschema1Schema: Schema<AdminC
   s.object<AdminConversationsDisconnectSharederrorschema1>(
     {
       error: adminConversationsDisconnectSharedErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

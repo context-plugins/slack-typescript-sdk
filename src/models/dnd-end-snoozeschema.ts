@@ -6,7 +6,8 @@ export type DndEndSnoozeschema = {
   dndEnabled: boolean;
   nextDndEndTs: number;
   nextDndStartTs: number;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   snoozeEnabled: boolean;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -17,7 +18,7 @@ export const dndEndSnoozeschemaSchema: Schema<DndEndSnoozeschema> = s.object<Dnd
     dndEnabled: s.boolean(),
     nextDndEndTs: s.int(),
     nextDndStartTs: s.int(),
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("True"), "True"),
     snoozeEnabled: s.boolean(),
     _keysMap: {
       dndEnabled: "dnd_enabled",

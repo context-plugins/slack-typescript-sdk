@@ -6,7 +6,8 @@ import { usersInfoErrorEnumSchema, type UsersInfoErrorEnum } from "./users-info-
 export type UsersInfoerrorschema1Error = {
   callstack?: string;
   error: UsersInfoErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +17,7 @@ export const usersInfoerrorschema1ErrorSchema: Schema<UsersInfoerrorschema1Error
     {
       callstack: s.optional(s.string()),
       error: usersInfoErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

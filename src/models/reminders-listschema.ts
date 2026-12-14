@@ -4,14 +4,15 @@ import { objsReminderInternalSchema, objsReminderSchema, type ObjsReminder } fro
 
 /** Schema for successful response from reminders.list method */
 export type RemindersListschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   reminders: ObjsReminder[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const remindersListschemaProperties: s.Shape<RemindersListschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   reminders: s.array(s.lazy(() => objsReminderInternalSchema)),
 };
 

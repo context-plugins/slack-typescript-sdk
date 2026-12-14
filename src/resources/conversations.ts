@@ -184,7 +184,7 @@ export class Conversations {
    * Initiates a public or private channel-based conversation
    *
    * @returns If successful, the command returns a rather stark [conversation
-   * object](/types/conversation)
+   * object](https://api.slack.com/types/conversation)
    *
    * @throws {@link ApiError} when the API answers with an error status
    *

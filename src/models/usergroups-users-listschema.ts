@@ -3,14 +3,15 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Schema for successful response from usergroups.users.list method */
 export type UsergroupsUsersListschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   users: string[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const usergroupsUsersListschemaProperties: s.Shape<UsergroupsUsersListschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   users: s.array(s.string()),
 };
 

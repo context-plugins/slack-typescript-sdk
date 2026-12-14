@@ -4,7 +4,8 @@ import { responseMetadataSchema, type ResponseMetadata } from "./response-metada
 
 /** Schema for successful response of admin.conversations.getTeams */
 export type AdminConversationsGetTeamsschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   responseMetadata?: ResponseMetadata;
   teamIds: string[];
   /** Properties the service sent or accepts beyond those declared. */
@@ -12,7 +13,7 @@ export type AdminConversationsGetTeamsschema = {
 };
 
 const adminConversationsGetTeamsschemaProperties: s.Shape<AdminConversationsGetTeamsschema> = {
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
   responseMetadata: s.optional(s.lazy(() => responseMetadataSchema)),
   teamIds: s.array(s.string()),
   _keysMap: {

@@ -5,14 +5,15 @@ import { botInternalSchema, botSchema, type Bot } from "./bot.js";
 /** Schema for successful response from bots.info method */
 export type BotsInfoschema = {
   bot: Bot;
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const botsInfoschemaProperties: s.Shape<BotsInfoschema> = {
   bot: botInternalSchema,
-  ok: s.boolean(),
+  ok: s.defaulted(s.literal("True"), "True"),
 };
 
 export const botsInfoschemaInternalSchema: Schema<BotsInfoschema> = s.object<BotsInfoschema>(

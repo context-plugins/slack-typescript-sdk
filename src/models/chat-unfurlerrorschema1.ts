@@ -7,7 +7,8 @@ export type ChatUnfurlerrorschema1 = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: ChatUnfurlErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +17,7 @@ export const chatUnfurlerrorschema1Schema: Schema<ChatUnfurlerrorschema1> = s.ob
   {
     callstack: s.optional(s.string()),
     error: chatUnfurlErrorEnumSchema,
-    ok: s.boolean(),
+    ok: s.defaulted(s.literal("False"), "False"),
   },
   { additionalProperties: s.json() },
 );

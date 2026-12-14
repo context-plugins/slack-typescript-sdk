@@ -569,8 +569,8 @@ export namespace Chat {
     channel?: string;
     /**
      * Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot
-     * users](/bot-users) in this context are considered authed users. If unused or false, the
-     * message will be deleted with `chat:write:bot` scope.
+     * users](https://api.slack.com/bot-users) in this context are considered authed users. If
+     * unused or false, the message will be deleted with `chat:write:bot` scope.
      */
     asUser?: boolean;
   };
@@ -585,8 +585,8 @@ export namespace Chat {
     scheduledMessageId: string;
     /**
      * Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot
-     * users](/bot-users) in this context are considered authed users. If unused or false, the
-     * message will be deleted with `chat:write:bot` scope.
+     * users](https://api.slack.com/bot-users) in this context are considered authed users. If
+     * unused or false, the message will be deleted with `chat:write:bot` scope.
      */
     asUser?: boolean;
   };
@@ -746,12 +746,12 @@ export namespace Chat {
     postAt?: string;
     /**
      * Change how messages are treated. Defaults to `none`. See
-     * [chat.postMessage](chat.postMessage#formatting).
+     * [chat.postMessage](https://api.slack.com/methods/chat.postMessage#formatting).
      */
     parse?: string;
     /**
      * Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See
-     * [chat.postMessage](chat.postMessage#authorship).
+     * [chat.postMessage](https://api.slack.com/methods/chat.postMessage#authorship).
      */
     asUser?: boolean;
     /** Find and link channel names and usernames. */
@@ -834,8 +834,8 @@ export namespace Chat {
     /** Timestamp of the message to be updated. */
     ts: string;
     /**
-     * Pass true to update the message as the authed user. [Bot users](/bot-users) in this context
-     * are considered authed users.
+     * Pass true to update the message as the authed user. [Bot
+     * users](https://api.slack.com/bot-users) in this context are considered authed users.
      */
     asUser?: string;
     /**
@@ -846,9 +846,10 @@ export namespace Chat {
      */
     attachments?: string;
     /**
-     * A JSON-based array of [structured blocks](/block-kit/building), presented as a URL-encoded
-     * string. If you don't include this field, the message's previous `blocks` will be retained. To
-     * remove previous `blocks`, include an empty array for this field.
+     * A JSON-based array of [structured blocks](https://api.slack.com/block-kit/building),
+     * presented as a URL-encoded string. If you don't include this field, the message's previous
+     * `blocks` will be retained. To remove previous `blocks`, include an empty array for this
+     * field.
      */
     blocks?: string;
     /**
@@ -865,8 +866,8 @@ export namespace Chat {
     parse?: string;
     /**
      * New text for the message, using the [default formatting
-     * rules](/reference/surfaces/formatting). It's not required when presenting `blocks` or
-     * `attachments`.
+     * rules](https://api.slack.com/reference/surfaces/formatting). It's not required when
+     * presenting `blocks` or `attachments`.
      */
     text?: string;
   };

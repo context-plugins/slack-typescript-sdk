@@ -7,7 +7,8 @@ export type DialogOpenerrorschema1Error = {
   /** Note: PHP callstack is only visible in dev/qa */
   callstack?: string;
   error: DialogOpenErrorEnum;
-  ok: boolean;
+  /** @default "False" */
+  ok?: "False";
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +18,7 @@ export const dialogOpenerrorschema1ErrorSchema: Schema<DialogOpenerrorschema1Err
     {
       callstack: s.optional(s.string()),
       error: dialogOpenErrorEnumSchema,
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("False"), "False"),
     },
     { additionalProperties: s.json() },
   );

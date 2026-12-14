@@ -4,7 +4,8 @@ import { prefs1Schema, type Prefs1 } from "./prefs1.js";
 
 /** Schema for successful response of admin.conversations.getConversationPrefs */
 export type AdminConversationsGetConversationPrefsschema = {
-  ok: boolean;
+  /** @default "True" */
+  ok?: "True";
   prefs?: Prefs1;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -13,7 +14,7 @@ export type AdminConversationsGetConversationPrefsschema = {
 export const adminConversationsGetConversationPrefsschemaSchema: Schema<AdminConversationsGetConversationPrefsschema> =
   s.object<AdminConversationsGetConversationPrefsschema>(
     {
-      ok: s.boolean(),
+      ok: s.defaulted(s.literal("True"), "True"),
       prefs: s.optional(s.lazy(() => prefs1Schema)),
     },
     { additionalProperties: s.json() },
